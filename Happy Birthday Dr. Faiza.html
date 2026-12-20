@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday Dr. Faiza 🧸</title>
+<meta name="claude:search" content="A dreamy 3D birthday surprise for a doctor named Faiza. A gift box opens to reveal teddy bears and a Dr. Teddy with a stethoscope, a short medical quiz, a birthday cake with candles to blow out, floating balloons and hearts under a crescent moon, and heartfelt Muslim birthday prayers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--ink:#5b2342;--card:rgba(255,255,255,.84)}
+html,body{height:100%;margin:0;overflow:hidden;font-family:'Poppins','Segoe UI',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#ffb3d3 0%,#dcb8ff 55%,#9db2ff 100%);color-scheme:light}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#moon{position:fixed;top:calc(22px + env(safe-area-inset-top,0px));right:34px;width:54px;height:54px;border-radius:50%;box-shadow:-14px 6px 0 0 #fff4c2,-14px 6px 22px 2px rgba(255,244,194,.8);transform:rotate(-20deg);pointer-events:none}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.card{pointer-events:auto;max-width:520px;width:100%;max-height:62vh;overflow:auto;background:var(--card);backdrop-filter:blur(10px);border-radius:28px;padding:20px 22px;box-shadow:0 12px 40px rgba(180,60,120,.35);text-align:center;border:2px solid rgba(255,255,255,.9);animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:translateY(40px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(25px,6vw,36px);margin:0 0 6px;color:#d6246e}
+h2{font-size:18px;margin:0 0 10px}
+p{margin:6px 0 12px;line-height:1.5;font-size:15px}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 24px;background:linear-gradient(135deg,#ff6fa5,#ff9a76);color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(255,90,140,.4);transition:transform .15s}
+button:active{transform:scale(.95)}
+.opt{display:block;width:100%;margin:8px 0;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.1);border:2px solid #ffc2da;text-align:left;border-radius:16px;padding:11px 16px}
+.opt.ok{background:#c9f5d9;border-color:#3dbb73}.opt.no{background:#ffd5d5;border-color:#e66}
+.fb{min-height:40px;font-size:14px;font-weight:600}
+.hr{font-size:16px;letter-spacing:3px;margin-bottom:6px}
+.wish{font-size:15px;text-align:left;margin:0 0 12px;padding-left:20px}.wish li{margin:6px 0;opacity:0;animation:fi .7s forwards}
+@keyframes fi{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.fall,.sp,.bub{position:fixed;pointer-events:none;z-index:5}
+.fall{top:-30px;font-size:24px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.sp{font-size:14px;animation:spk .9s forwards}
+@keyframes spk{to{opacity:0;transform:translateY(-24px) scale(.3)}}
+.bub{background:#fff;border-radius:18px;padding:8px 14px;font-size:14px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.2);transform:translate(-50%,-120%);animation:bb 2s forwards}
+@keyframes bb{80%{opacity:1}to{opacity:0;margin-top:-30px}}
+</style>
+</head>
+<body>
+<div id="moon"></div>
+<div id="ui"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);cam.position.set(0,1,11);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(innerWidth,innerHeight);document.body.prepend(ren.domElement);
+scene.add(new THREE.HemisphereLight(0xfff0f8,0xd9b8ff,.95));
+const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(4,8,6);scene.add(dl);
+const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o||{}));
+function sph(r,c,x,y,z,sx=1,sy=1,sz=1){const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,24),M(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);return m}
+function box(w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);return m}
+function bear(fur,bow,doc){
+ const g=new THREE.Group(),light=0xfff1dc;
+ g.add(sph(1,fur,0,0,0,1,1.1,.9));g.add(sph(.65,light,0,-.1,.75,1,1.1,.4));
+ if(doc){g.add(sph(1.05,0xffffff,0,-.08,.04,1,1.1,.93));g.add(sph(.2,0x38c6b0,-.3,.35,.95,.5,.5,.3));
+  const st=new THREE.Mesh(new THREE.TorusGeometry(.55,.05,10,30,Math.PI),M(0x2a3f5f));st.position.set(0,.75,.7);st.rotation.z=Math.PI;st.scale.set(1,1.2,1);g.add(st);
+  g.add(sph(.14,0xcfd8e3,0,-.2,1.0))}
+ const h=new THREE.Group();h.position.y=1.5;g.add(h);
+ h.add(sph(.85,fur,0,0,0));
+ h.add(sph(.3,fur,-.65,.7,0));h.add(sph(.3,fur,.65,.7,0));
+ h.add(sph(.16,0xffb3c9,-.65,.7,.18));h.add(sph(.16,0xffb3c9,.65,.7,.18));
+ h.add(sph(.35,light,0,-.25,.65,1.1,.85,.8));h.add(sph(.11,0x3a1a1a,0,-.1,1.0));
+ h.add(sph(.09,0x1a1a1a,-.3,.15,.75));h.add(sph(.09,0x1a1a1a,.3,.15,.75));
+ h.add(sph(.1,0xff9fbf,-.5,-.1,.65,1,.6,.3));h.add(sph(.1,0xff9fbf,.5,-.1,.65,1,.6,.3));
+ if(doc){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.6,.7,.35,24),M(0xffffff));cap.position.set(0,.85,.05);h.add(cap);
+  h.add(box(.34,.1,.05,0xe6334f,0,.88,.7),box(.1,.34,.05,0xe6334f,0,.88,.7))}
+ const aL=sph(.3,fur,-1,.2,.2,1,1.5,1),aR=sph(.3,fur,1,.2,.2,1,1.5,1);aL.rotation.z=.5;aR.rotation.z=-.5;g.add(aL,aR);
+ g.add(sph(.38,fur,-.55,-1.05,.3,1,1,1.2),sph(.38,fur,.55,-1.05,.3,1,1,1.2));
+ g.add(sph(.2,light,-.55,-1.05,.62,1,1,.5),sph(.2,light,.55,-1.05,.62,1,1,.5));
+ if(bow){const b=new THREE.Group();b.position.set(0,.85,.7);b.add(sph(.2,bow,-.25,0,0,1.3,1,.6),sph(.2,bow,.25,0,0,1.3,1,.6),sph(.1,bow,0,0,.05));g.add(b)}
+ g.userData={aL,aR,h};return g}
+const cols=[[0xc98b5a,0xff4f93],[0xf2b6c8,0xffffff],[0xe0a96d,0x7a5cff],[0xffe0b0,0xff4f93],[0xd9a066,null]];
+const pos=[[-4.2,2.4,-1],[4.2,2.6,-1],[-2.4,4.3,-4],[2.4,4.5,-4],[0,2.7,-3]];
+const bears=pos.map((p,i)=>{const b=bear(cols[i][0],cols[i][1],i==4);b.position.set(...p);b.userData.base=i==4?1.15:(i>1?.75:.9);b.scale.setScalar(.001);b.userData.i=i;b.userData.hop=0;scene.add(b);return b});
+// gift box
+const gift=new THREE.Group();gift.position.set(0,1.6,1);
+gift.add(box(2.4,1.8,2.4,0xff7fb0,0,0,0),box(.5,1.82,2.42,0xfff2b8,0,0,0),box(2.42,1.82,.5,0xfff2b8,0,0,0));
+const lid=new THREE.Group();lid.position.y=1.1;lid.add(box(2.7,.4,2.7,0xff5f9e,0,0,0),box(.5,.42,2.72,0xfff2b8,0,0,0),box(2.72,.42,.5,0xfff2b8,0,0,0),sph(.35,0xfff2b8,-.4,.35,0,1.4,1,.8),sph(.35,0xfff2b8,.4,.35,0,1.4,1,.8),sph(.18,0xffd45c,0,.3,0));
+gift.add(lid);scene.add(gift);
+// cake
+const cake=new THREE.Group();cake.position.set(0,1.1,1.8);cake.scale.setScalar(.001);
+const cyl=(r,h,c,y)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,32),M(c));m.position.y=y;return m};
+cake.add(cyl(1.5,.8,0xffc1d9,0),cyl(1,.7,0xffffff,.75));
+const cr=new THREE.Mesh(new THREE.TorusGeometry(1,.1,10,32),M(0xff6fa5));cr.rotation.x=Math.PI/2;cr.position.y=1.1;cake.add(cr);
+for(let i=0;i<8;i++){const a=i/8*6.283;cake.add(sph(.14,0xff4f93,Math.cos(a)*1.5,.4,Math.sin(a)*1.5))}
+const flames=[];for(let i=0;i<5;i++){const a=i/5*6.283,x=Math.cos(a)*.5,z=Math.sin(a)*.5;
+ cake.add(function(){const c=cyl(.07,.5,[0xff6fa5,0x7ad7ff,0xfff06a][i%3],1.35);c.position.x=x;c.position.z=z;return c}());
+ const f=new THREE.Mesh(new THREE.SphereGeometry(.1,12,12),new THREE.MeshBasicMaterial({color:0xffc04a}));f.position.set(x,1.76,z);f.scale.y=1.6;cake.add(f);flames.push(f)}
+const fl=new THREE.PointLight(0xffb060,1.2,6);fl.position.set(0,2.2,0);cake.add(fl);scene.add(cake);
+// hearts, balloons, stars
+const hs=new THREE.Shape();hs.moveTo(0,0);hs.bezierCurveTo(0,.3,-.5,.5,-.5,0);hs.bezierCurveTo(-.5,-.4,0,-.5,0,-.9);hs.bezierCurveTo(0,-.5,.5,-.4,.5,0);hs.bezierCurveTo(.5,.5,0,.3,0,0);
+const hg=new THREE.ExtrudeGeometry(hs,{depth:.15,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:2});
+const hearts=[];for(let i=0;i<26;i++){const m=new THREE.Mesh(hg,M([0xff4f93,0xff8fb8,0xc79bff,0xffffff][i%4]));
+ m.position.set((Math.random()-.5)*16,Math.random()*14-5,-Math.random()*8);m.scale.setScalar(.25+Math.random()*.4);m.userData.s=.4+Math.random()*.6;hearts.push(m);scene.add(m)}
+const balloons=[];[0xff4f93,0x7a5cff,0x38c6b0,0xffc94a,0xff8a5c,0x6fb7ff,0xff9fd0].forEach((c,i)=>{const g=new THREE.Group();
+ g.add(sph(.55,c,0,0,0,1,1.2,1));g.add(sph(.08,c,0,-.7,0));const s=new THREE.Mesh(new THREE.CylinderGeometry(.01,.01,1.6),M(0xffffff));s.position.y=-1.5;g.add(s);
+ g.position.set(-7+i*2.3,-5+Math.random()*10,-2-Math.random()*5);g.userData.sp=.01+Math.random()*.012;g.userData.ph=i;balloons.push(g);scene.add(g)});
+const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<150;i++)sp.push((Math.random()-.5)*40,(Math.random()-.2)*22,-12-Math.random()*8);
+sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.12}));scene.add(stars);
+// state
+let mx=0,my=0,jump=0,opened=false,showCake=false,blown=false,lidV=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(Math.random()<.35){const s=document.createElement('div');s.className='sp';s.textContent=['✨','💖','🌸'][Math.floor(Math.random()*3)];s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),900)}});
+const rc=new THREE.Raycaster(),say=['Happy Birthday Dr. Faiza! 💖','Sending you a big hug! 🤗','Best doctor ever! 🩺','Make a wish! ✨','Barakah in your life! 🌙','You are loved! 🧸'];
+ren.domElement.addEventListener('pointerdown',e=>{rc.setFromCamera({x:e.clientX/innerWidth*2-1,y:-e.clientY/innerHeight*2+1},cam);
+ const h=rc.intersectObjects(bears,true)[0];if(!h)return;let o=h.object;while(o&&bears.indexOf(o)<0)o=o.parent;if(!o)return;
+ o.userData.hop=1;const b=document.createElement('div');b.className='bub';b.textContent=say[Math.floor(Math.random()*say.length)];b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),2000)});
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);const t=clock.getElapsedTime();
+ bears.forEach(b=>{const u=b.userData,i=u.i,s=opened?u.base:.001;b.scale.setScalar(b.scale.x+(s-b.scale.x)*.07);
+  u.hop*=.96;b.position.y=pos[i][1]+Math.sin(t*1.6+i)*.25+Math.abs(Math.sin(t*9+i))*(jump*.4+u.hop*1.3);
+  b.rotation.y=Math.sin(t*.8+i)*.35;u.aL.rotation.z=.5+Math.sin(t*4+i)*.5*(1+jump+u.hop*2);u.aR.rotation.z=-.5-Math.sin(t*4+i+1)*.5*(1+jump+u.hop*2);u.h.rotation.z=Math.sin(t*1.5+i)*.12});
+ if(opened){lidV+=.012;lid.position.y+=lidV;lid.rotation.z+=.06;lid.rotation.x+=.03;const k=Math.max(0,gift.scale.x-.02);gift.scale.setScalar(k);gift.visible=k>.01}
+ else{gift.rotation.y=Math.sin(t*1.2)*.25;gift.position.y=1.6+Math.sin(t*2)*.15;lid.position.y=1.1+Math.abs(Math.sin(t*4))*.06}
+ const cs=showCake?.9:.001;cake.scale.setScalar(cake.scale.x+(cs-cake.scale.x)*.08);cake.rotation.y=t*.3;
+ flames.forEach((f,i)=>{const on=blown?0:1;f.scale.setScalar(f.scale.x+((on*(1+Math.sin(t*14+i)*.15))-f.scale.x)*.2);f.scale.y*=1.6});fl.intensity=blown?0:1.2+Math.sin(t*12)*.2;
+ hearts.forEach(m=>{m.position.y+=.012*m.userData.s;m.rotation.y+=.02*m.userData.s;if(m.position.y>9)m.position.y=-6});
+ balloons.forEach(g=>{g.position.y+=g.userData.sp;g.position.x+=Math.sin(t+g.userData.ph)*.004;if(g.position.y>8)g.position.y=-6});
+ stars.rotation.z=Math.sin(t*.1)*.05;
+ cam.position.x+=(mx*2-cam.position.x)*.05;cam.position.y+=(1-my*1.5-cam.position.y)*.05;cam.lookAt(0,.8,0);
+ jump*=.985;ren.render(scene,cam)})();
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight)});
+function rain(e=['🎉','🧸','💖','🌸','✨','🎂','🎈']){for(let i=0;i<40;i++){const s=document.createElement('div');s.className='fall';s.textContent=e[i%e.length];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2.5+Math.random()*3)+'s';s.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),7500)}jump=2}
+// flow
+const ui=document.getElementById('ui');
+const Q=[
+ {q:'Why do doctors wear gloves? 🧤',o:['To protect both the patient and the doctor from infection','Just to look stylish','To keep their hands warm'],a:0,f:'Exactly! Gloves are a barrier against germs for everyone. 💙'},
+ {q:'What is a syringe mainly used for? 💉',o:['To measure body temperature','To inject medicine or draw blood and fluids precisely','To listen to the heartbeat'],a:1,f:'Correct! Precise doses, safely delivered. 🩺'},
+ {q:'What does a stethoscope help a doctor do? 🩺',o:['Look inside the ears','Check blood sugar','Listen to the heart and lungs'],a:2,f:'Yes! Listening carefully is a doctor’s superpower. 💗'},
+ {q:'Why do we wash hands before treating a patient? 🧼',o:['To remove germs and prevent infection spreading','Because the soap smells nice','To make the hands wet'],a:0,f:'Perfect! The simplest habit that saves countless lives. 🌟'}
+];
+let qi=0,score=0;
+const show=h=>{ui.innerHTML='<div class="card">'+h+'</div>'};
+function intro(){show('<h1>🎁 A Surprise for You</h1><p>Someone special made something just for <b>Dr. Faiza</b>… tap the gift to open it!</p><button id="b">Open the Gift 🎀</button>');b.onclick=()=>{opened=true;rain();hello()}}
+function hello(){show('<h1>Happy Birthday,<br>Dr. Faiza! 🎂</h1><p>Today the world got a little brighter, because you were born. 💖<br>Tip: tap the teddies, they love attention! 🧸<br>Now, a tiny quiz for our favourite doctor…</p><button id="b">Start Quiz 🩺</button>');b.onclick=ask}
+function ask(){const x=Q[qi];show('<div class="hr">'+'💖'.repeat(qi)+'🤍'.repeat(Q.length-qi)+'</div><h2>'+x.q+'</h2>'+x.o.map((t,i)=>'<button class="opt" data-i="'+i+'">'+t+'</button>').join('')+'<div class="fb" id="fb"></div>');
+ document.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{const i=+el.dataset.i,ok=i==x.a;
+  document.querySelectorAll('.opt').forEach(o=>o.disabled=true);el.classList.add(ok?'ok':'no');
+  if(!ok)document.querySelector('.opt[data-i="'+x.a+'"]').classList.add('ok');
+  if(ok){score++;jump=1.5;bears[4].userData.hop=1}
+  fb.textContent=ok?x.f:'Nice try! The right answer is highlighted. You’re still the best doctor in my eyes. 😄';
+  const n=document.createElement('button');n.textContent=qi<Q.length-1?'Next ➜':'Finish 🎂';n.style.marginTop='8px';n.onclick=()=>{qi++;qi<Q.length?ask():cakeStage()};fb.after(n)})}
+function cakeStage(){showCake=true;rain();show('<h1>You scored '+score+'/'+Q.length+'! 🌟</h1><p>Here is your birthday cake! 🎂<br>Close your eyes, make a wish, then blow out the candles.</p><button id="b">Blow the Candles 🌬️</button>');b.onclick=()=>{blown=true;rain(['🎉','✨','🎈','💖']);wishes()}}
+function wishes(){const w=['May Allah bless you with a long, healthy and joyful life. 🤲','May your hands always carry shifa (healing) for every patient you treat.','May every dream of yours come true, and may Allah make every path easy for you.','May you always be surrounded by love, barakah, peace and countless smiles.','Ameen! Many, many happy returns of the day! 🎉'];
+ show('<h1>My Wishes For You 💌</h1><ul class="wish">'+w.map((t,i)=>'<li style="animation-delay:'+(.5+i*.9)+'s">'+t+'</li>').join('')+'</ul><button id="b" style="animation:fi 1s 5.5s backwards">One last thing 💌</button>');b.onclick=bye}
+function bye(){rain(['🧸','💖','🌙','✨']);show('<h1>Happy Birthday, Faiza 🧸💖</h1><p>You are a kind soul and a wonderful friend. Never change.</p><p style="font-weight:600">Allah Hafiz. 🤍<br>From now on, I won’t appear in anyone’s sight, thanks to you. 😄</p><button id="b">Celebrate again 🎈</button>');b.onclick=()=>rain()}
+intro();
+</script>
+</body>
+</html>
